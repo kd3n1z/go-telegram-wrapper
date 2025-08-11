@@ -22,7 +22,7 @@ func NewBot(token string, apiBaseUrl string, httpClient *http.Client) *Bot {
 
 	return &Bot{
 		httpClient: httpClient,
-		apiBaseUrl: apiBaseUrl + "/" + token,
+		apiBaseUrl: apiBaseUrl + "/bot" + token,
 	}
 }
 

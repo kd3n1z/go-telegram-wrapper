@@ -38,6 +38,8 @@ func doRequestAndDecode[T any](httpClient *http.Client, req *http.Request) (T, e
 		Description string `json:"description"`
 	}
 
+	req.Header.Set("Content-Type", "application/json")
+
 	resp, err := httpClient.Do(req)
 
 	if err != nil {

@@ -9,6 +9,14 @@ const (
 	ChatChannel    ChatType = "channel"
 )
 
+type ParseMode string
+
+const (
+	ParseModeMarkdownV2 ParseMode = "MarkdownV2"
+	ParseModeHTML       ParseMode = "HTML"
+	ParseModeMarkdown   ParseMode = "Markdown"
+)
+
 // Response structs
 type (
 	Update struct {
@@ -25,9 +33,10 @@ type (
 	}
 
 	User struct {
-		Id        int64  `json:"id"`
-		IsBot     bool   `json:"is_bot"`
-		FirstName string `json:"first_name"`
+		Id        int64   `json:"id"`
+		IsBot     bool    `json:"is_bot"`
+		FirstName string  `json:"first_name"`
+		Username  *string `json:"username"`
 	}
 
 	Chat struct {
@@ -48,6 +57,7 @@ type (
 	SendMessageParams struct {
 		ChatId          int64            `json:"chat_id"`
 		Text            string           `json:"text"`
-		ReplyParameters *ReplyParameters `json:"reply_parameters"`
+		ParseMode       *ParseMode       `json:"parse_mode,omitempty"`
+		ReplyParameters *ReplyParameters `json:"reply_parameters,omitempty"`
 	}
 )

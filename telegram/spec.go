@@ -56,6 +56,7 @@ type (
 type (
 	SendMessageParams struct {
 		ChatId          int64            `json:"chat_id"`
+		MessageThreadId *int64           `json:"message_thread_id,omitempty""`
 		Text            string           `json:"text"`
 		ParseMode       *ParseMode       `json:"parse_mode,omitempty"`
 		ReplyParameters *ReplyParameters `json:"reply_parameters,omitempty"`
